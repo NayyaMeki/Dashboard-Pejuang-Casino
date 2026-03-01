@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      background: #212529;
+      color: white;
+      position: fixed;
+      padding-top: 20px;
+    }
+    .sidebar h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar ul li {
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+    .sidebar ul li:hover {
+      background: #343a40;
+    }
+
+    /* Content */
+    .content {
+      margin-left: 220px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 5px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Table */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    table th {
+      background: #f1f1f1;
+    }
+
+    input[type="text"] {
+      padding: 6px;
+      width: 100%;
+      max-width: 250px;
+      margin: 10px 0;
+    }
+
+    .btn {
+      padding: 5px 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    /* Responsive: ubah tabel jadi card di HP */
+    @media (max-width: 768px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+      }
+      .content {
+        margin-left: 0;
+      }
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background: #fff;
+        padding: 10px;
+      }
+      td {
+        border: none;
+        text-align: left;
+        padding: 6px 10px;
+        position: relative;
+      }
+      td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+        margin-bottom: 3px;
+        color: #555;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h3>ADMIN : Nayya Aprilia</h3>
+    <ul>
+      <li>Dashboard</li>
+      <li>Data Bank</li>
+      <li>Downline</li>
+      <li>Voucher</li>
+      <li>Payment</li>
+      <li>KYC Management</li>
+      <li>Member Management</li>
+      <li>Setting</li>
+    </ul>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="card">
+      <h3>Room Jackpot setting</h3>
+      <input type="text" id="search" placeholder="Search..." onkeyup="searchTable()">
+      
+      <div class="table-container">
+        <table id="gameTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Username/WA</th>
+              <th>Provider</th>
+              <th>Game Code</th>
+              <th>Bet</th>
+              <th>Tanggal daftar</th>
+              <th>Status akun</th>
+              <th>Deposit awal</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="No" contenteditable="true">1</td>
+              <td data-label="Username" contenteditable="true">Setandajal889</td>
+              <td data-label="Provider" contenteditable="true">PG soft</td>
+              <td data-label="Game Code" contenteditable="true">vs20mahjong</td>
+              <td data-label="Bet" contenteditable="true">400</td>
+              <td data-label="Tanggal daftar" contenteditable="true">41250</td>
+              <td data-label="Status akun" contenteditable="true">Aktif</td>
+              <td data-label="Deposit awal" contenteditable="true">0</td>
+              <td data-label="Aksi"><button class="btn" onclick="alert('Data diset!')">Set</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <p>Showing 1 to 1 of 1 entries</p>
+    </div>
+  </div>
+
+  <script>
+    function searchTable() {
+      let input = document.getElementById("search").value.toLowerCase();
+      let rows = document.querySelectorAll("#gameTable tbody tr");
+      rows.forEach(row => {
+        let text = row.textContent.toLowerCase();
+        row.style.display = text.includes(input) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
